@@ -1,0 +1,4 @@
+export const primary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[4px] border border-brown bg-brown px-5 py-3 text-sm font-semibold text-[#fff7ed] shadow-[0_4px_8px_#341c0222] transition-colors hover:bg-[#4d2d12]'
+export const secondary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[4px] border border-[#ad8b77] px-5 py-3 text-sm font-semibold text-brown transition-colors hover:bg-[#ecdfce]'
+export const eyebrow = 'text-sm font-semibold uppercase tracking-[.2em] text-antique'
+export const field = 'mt-2 min-h-12 w-full rounded-sm border border-[#bba486] bg-[#fffaf0]/75 px-4 py-3 text-base text-ink placeholder:text-muted'
