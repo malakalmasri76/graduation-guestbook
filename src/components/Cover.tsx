@@ -49,7 +49,7 @@ export function Cover() {
                 <Icon name="cap" size={54} />
               </span>
               <span className="font-sans text-[12px] font-semibold tracking-[.24em] text-antique">
-                THE GRADUATION OF
+                GRADUATION OF
               </span>
               <span className="font-display text-[clamp(2.55rem,7vw,3.65rem)] font-semibold leading-[.81]">
                 Dr. Farah
@@ -58,7 +58,7 @@ export function Cover() {
               </span>
               <Flourish />
               <span className="font-display text-[clamp(1.3rem,4vw,1.75rem)] font-semibold italic leading-none">
-                Class of 2027
+                Class of 2026
               </span>
             </div>
             <Botanical className="absolute bottom-3 left-3 h-[28%] w-[27%] -rotate-18 text-antique/75" />

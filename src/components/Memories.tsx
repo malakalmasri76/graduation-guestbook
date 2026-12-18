@@ -2,9 +2,9 @@ import { Photo } from './ui/Photo'
 
 
 const photos = [
-  { src: 'graduation-1.webp', alt: 'A graduate in cap and gown walking through a sandstone campus', caption: 'One last walk on campus', rotation: 'sm:-rotate-4' },
-  { src: 'graduation-2.webp', alt: 'A graduation cap with a gold tassel beside ivory roses', caption: 'The tassel was worth it', rotation: 'sm:rotate-2' },
-  { src: 'graduation-3.webp', alt: 'A graduate framed by a sunlit stone arch', caption: 'Here’s to what comes next', rotation: 'sm:-rotate-2' },
+  { src: 'graduation-1.jpg', alt: 'A graduate in cap and gown walking through a sandstone campus', caption: 'One last walk on campus', rotation: 'sm:-rotate-4' },
+  { src: 'graduation-2.jpg', alt: 'A graduation cap with a gold tassel beside ivory roses', caption: 'The tassel was worth it', rotation: 'sm:rotate-2' },
+  { src: 'graduation-3.jpg', alt: 'A graduate framed by a sunlit stone arch', caption: 'Here’s to what comes next', rotation: 'sm:-rotate-2' },
 ]
 
 export function Memories() {
