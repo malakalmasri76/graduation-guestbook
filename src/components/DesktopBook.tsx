@@ -96,17 +96,16 @@ export function DesktopBook({ entries, jumpKey }: Props) {
   for (let i = 0; i < entries.length; i += PER_PAGE)
     groups.push(entries.slice(i, i + PER_PAGE));
   if (groups.length === 0) groups.push([]);
-  const pageCount = groups.length; 
-  const sheetCount = Math.ceil(pageCount / 2); 
+  const pageCount = groups.length;
+  const sheetCount = Math.ceil(pageCount / 2);
 
-  const [spread, setSpread] = useState(0); 
+  const [spread, setSpread] = useState(0);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [boost, setBoost] = useState<number | null>(null);
   const [seenJump, setSeenJump] = useState(jumpKey);
   const gesture = useRef<Gesture | null>(null);
   const boostTimer = useRef<number | undefined>(undefined);
 
-  
   if (jumpKey !== seenJump) {
     setSeenJump(jumpKey);
     setSpread(Math.floor(pageCount / 2));
@@ -114,7 +113,6 @@ export function DesktopBook({ entries, jumpKey }: Props) {
 
   useEffect(() => () => window.clearTimeout(boostTimer.current), []);
 
-  
   function holdBoost(sheet: number) {
     window.clearTimeout(boostTimer.current);
     setBoost(sheet);
@@ -132,7 +130,6 @@ export function DesktopBook({ entries, jumpKey }: Props) {
     releaseBoostLater();
   }
 
-  
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -165,7 +162,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
       if (Math.abs(dy) > Math.abs(dx)) {
         gesture.current = null;
         return;
-      } 
+      }
       g.moved = true;
       holdBoost(g.dir === "next" ? spread : spread - 1);
     }
@@ -184,7 +181,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
     gesture.current = null;
     if (!g || g.id !== e.pointerId) return;
     if (!g.moved) {
-      if (g.edge) go(g.dir === "next" ? 1 : -1); 
+      if (g.edge) go(g.dir === "next" ? 1 : -1);
       return;
     }
     const flick = g.dir === "next" ? g.v < -0.5 : g.v > 0.5;
@@ -230,7 +227,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
         className="col-start-2 row-start-1 grid origin-left [transform-style:preserve-3d] transition-transform duration-[900ms] ease-[cubic-bezier(.645,.045,.355,1)] will-change-transform"
         style={sheetStyle(j)}
       >
-                <div
+        <div
           className="paper relative col-start-1 row-start-1 overflow-hidden rounded-r-[7px] shadow-[inset_17px_0_22px_-19px_#694a32] [backface-visibility:hidden]"
           aria-hidden={j !== spread}
           inert={j !== spread}
@@ -238,7 +235,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
           <NotesFace group={front} number={2 * j + 1} />
           {shade(angle)}
         </div>
-                <div
+        <div
           className="paper relative col-start-1 row-start-1 overflow-hidden rounded-l-[7px] shadow-[inset_-17px_0_22px_-19px_#694a32] [backface-visibility:hidden] [transform:rotateY(180deg)]"
           aria-hidden={j !== spread - 1}
           inert={j !== spread - 1}
@@ -249,10 +246,37 @@ export function DesktopBook({ entries, jumpKey }: Props) {
       </div>
     );
   });
+  const leftEdge = 2 + Math.min(spread, 6);
+  const rightEdge = 2 + Math.min(Math.max(0, sheetCount - spread), 6);
 
   return (
     <div>
-      <div className="relative isolate mx-auto max-w-[1100px] rounded-[12px] border border-[#99714c] bg-[#aa855c] p-[8px] shadow-[0_16px_30px_#6141293b]">
+      <div className="relative isolate mx-auto max-w-275 rounded-[12px] bg-[#5d3b1f] bg-[image:var(--grain),linear-gradient(135deg,#7d5230,#5a3920_55%,#68431f)] p-4 shadow-[0_30px_32px_-14px_#341c0275,0_8px_12px_#341c0240]">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-8 left-[53%] -z-10 h-14 w-4 bg-linear-to-r from-[#a8823f] via-[#d7b46a] to-[#a8823f] [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[5px] rounded-[9px] border border-[#d7b46a]/45"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-[18px] bottom-[11px] rounded-l-[3px] bg-[repeating-linear-gradient(90deg,#f8efd9_0px,#f8efd9_1.5px,#cdb78f_2.5px)] transition-[left,width] duration-700"
+          style={{ left: 16 - leftEdge, width: leftEdge + 3 }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-[18px] bottom-[11px] rounded-r-[3px] bg-[repeating-linear-gradient(90deg,#cdb78f_0px,#f8efd9_1px,#f8efd9_2.5px)] transition-[right,width] duration-700"
+          style={{ right: 16 - rightEdge, width: rightEdge + 3 }}
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute right-[18px] bottom-[7px] left-[18px] h-[9px] rounded-b-[3px] bg-[repeating-linear-gradient(0deg,#cdb78f_0px,#f8efd9_1px,#f8efd9_2.5px)]"
+        />
+
         <div
           className="relative grid cursor-grab touch-pan-y select-none grid-cols-2 [perspective:2600px] active:cursor-grabbing [&_img]:pointer-events-none"
           tabIndex={0}
@@ -264,7 +288,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerCancel}
         >
-                    <div
+          <div
             className="paper relative z-0 col-start-1 row-start-1 flex min-h-[500px] flex-col items-center justify-center overflow-hidden rounded-l-[7px] px-9 py-10 text-center shadow-[inset_-17px_0_22px_-19px_#694a32]"
             aria-hidden={spread !== 0}
             inert={spread !== 0}
@@ -274,12 +298,12 @@ export function DesktopBook({ entries, jumpKey }: Props) {
 
           {sheets}
 
-                    <div
+          <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-1/2 z-[9000] w-8 -translate-x-1/2 bg-linear-to-r from-transparent via-[#694a3238] to-transparent"
           />
 
-                    {spread < sheetCount && !drag && (
+          {spread < sheetCount && !drag && (
             <span
               aria-hidden="true"
               className="pointer-events-none absolute right-0 bottom-0 z-[9100] size-12 bg-linear-to-tl from-[#cdb48a] to-[#f6ecd6] [clip-path:polygon(100%_0,0_100%,100%_100%)]"
@@ -292,7 +316,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
             />
           )}
         </div>
-        <WritePen className="right-6 bottom-20" />
+        <WritePen className="right-8 bottom-24" />
       </div>
     </div>
   );

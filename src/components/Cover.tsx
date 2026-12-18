@@ -52,7 +52,7 @@ export function Cover() {
                 THE GRADUATION OF
               </span>
               <span className="font-display text-[clamp(2.55rem,7vw,3.65rem)] font-semibold leading-[.81]">
-                Farah
+                Dr. Farah
                 <br />
                 Almasri
               </span>

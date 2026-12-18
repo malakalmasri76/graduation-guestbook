@@ -10,7 +10,7 @@ export function BookIntro() {
       <h3 className="font-display text-[clamp(2.15rem,4vw,3.3rem)] font-semibold leading-[.9] text-brown">Our Beautiful<br/><em>Memories</em></h3>
       <div className="my-4"><Flourish/></div>
       <p className="max-w-75 text-[15px] leading-relaxed text-ink">So many people helped me get here. I made this little book to keep your words, the memories we share, and all the love I felt along the way.</p>
-      <p className="mt-4 font-hand text-[27px] text-brown">With love, Farah ♡</p>
+      <p className="mt-4 font-hand text-[27px] text-brown">With love, Dr. Farah ♡</p>
     </>
   )
 }

@@ -70,7 +70,7 @@ export function MessageForm({ onSent, onRead }: Props) {
                 <input dir="auto" className={field} name="name" autoComplete="name" required maxLength={60} placeholder="How should I sign your note?"/>
               </label>
               <label className="block text-sm font-semibold text-brown">Your Message
-                <textarea dir="auto" className={`${field} min-h-32 resize-y font-hand text-[24px]`} name="message" required maxLength={600} placeholder="Dear Farah…"/>
+                <textarea dir="auto" className={`${field} min-h-32 resize-y font-hand text-[24px]`} name="message" required maxLength={600} placeholder="Dear Dr. Farah…"/>
               </label>
               <fieldset>
                 <legend className="mb-1 text-sm font-semibold text-brown">Add a sticker <span className="font-normal">(optional)</span></legend>
