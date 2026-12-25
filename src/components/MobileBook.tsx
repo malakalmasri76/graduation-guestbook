@@ -12,7 +12,7 @@ import { Icon } from "./ui/Icon";
 import { WritePen } from "./ui/WritePen";
 import { Flourish } from "./ui/Flourish";
 
-const PER_PAGE = 3;
+const PER_PAGE = 2;
 const MAX_ANGLE = 115;
 
 type Drag = { dir: "next" | "prev"; progress: number };
