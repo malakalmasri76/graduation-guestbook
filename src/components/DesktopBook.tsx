@@ -13,7 +13,7 @@ import { Flourish } from "./ui/Flourish";
 import { Icon } from "./ui/Icon";
 import { WritePen } from "./ui/WritePen";
 
-const PER_PAGE = 3;
+const PER_PAGE = 2;
 const TURN_MS = 900;
 
 type Drag = { dir: "next" | "prev"; progress: number };
