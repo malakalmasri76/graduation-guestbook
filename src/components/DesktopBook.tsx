@@ -15,6 +15,9 @@ import { WritePen } from "./ui/WritePen";
 
 const PER_PAGE = 2;
 const TURN_MS = 900;
+// عرض الكتاب كامل: صفحتين × 534 + حواف 16 من كل جهة
+// إذا غيرته، غيّر كمان w-[1100px] و grid-cols تحت
+const BOOK_WIDTH = 1100;
 
 type Drag = { dir: "next" | "prev"; progress: number };
 type Gesture = {
@@ -41,18 +44,20 @@ function NotesFace({ group, number }: { group: Entry[]; number: number }) {
           <Icon name="heart" size={19} />
         </span>
       </div>
-      {group.length ? (
-        <div className="space-y-3.5">
-          {group.map((entry, index) => (
-            <Note key={entry.id} entry={entry} index={index} />
-          ))}
-        </div>
-      ) : (
-        <p className="py-10 text-center font-hand text-[26px] text-muted">
-          No notes yet. Be the first to write one ♡
-        </p>
-      )}
-      <p className="mt-auto pt-4 text-center font-display text-sm text-antique">
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        {group.length ? (
+          <div className="space-y-3.5">
+            {group.map((entry, index) => (
+              <Note key={entry.id} entry={entry} index={index} />
+            ))}
+          </div>
+        ) : (
+          <p className="py-10 text-center font-hand text-[26px] text-muted">
+            No notes yet. Be the first to write one ♡
+          </p>
+        )}
+      </div>
+      <p className="pt-4 text-center font-display text-sm text-antique">
         — {number} —
       </p>
     </div>
@@ -103,8 +108,10 @@ export function DesktopBook({ entries, jumpKey }: Props) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [boost, setBoost] = useState<number | null>(null);
   const [seenJump, setSeenJump] = useState(jumpKey);
+  const [scale, setScale] = useState(1);
   const gesture = useRef<Gesture | null>(null);
   const boostTimer = useRef<number | undefined>(undefined);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   if (jumpKey !== seenJump) {
     setSeenJump(jumpKey);
@@ -112,6 +119,18 @@ export function DesktopBook({ entries, jumpKey }: Props) {
   }
 
   useEffect(() => () => window.clearTimeout(boostTimer.current), []);
+
+  // يصغّر الكتاب كله بنفس النسبة إذا الشاشة أضيق منه
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth > 0)
+        setScale(Math.min(1, el.clientWidth / BOOK_WIDTH));
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   function holdBoost(sheet: number) {
     window.clearTimeout(boostTimer.current);
@@ -224,7 +243,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
     return (
       <div
         key={j}
-        className="col-start-2 row-start-1 grid origin-left [transform-style:preserve-3d] transition-transform duration-[900ms] ease-[cubic-bezier(.645,.045,.355,1)] will-change-transform"
+        className="col-start-2 row-start-1 grid grid-rows-[640px] origin-left [transform-style:preserve-3d] transition-transform duration-[900ms] ease-[cubic-bezier(.645,.045,.355,1)] will-change-transform"
         style={sheetStyle(j)}
       >
         <div
@@ -250,8 +269,11 @@ export function DesktopBook({ entries, jumpKey }: Props) {
   const rightEdge = 2 + Math.min(Math.max(0, sheetCount - spread), 6);
 
   return (
-    <div>
-      <div className="relative isolate mx-auto max-w-275 rounded-[12px] bg-[#5d3b1f] bg-[image:var(--grain),linear-gradient(135deg,#7d5230,#5a3920_55%,#68431f)] p-4 shadow-[0_30px_32px_-14px_#341c0275,0_8px_12px_#341c0240]">
+    <div ref={wrapRef} className="w-full min-w-0">
+      <div
+        style={{ zoom: scale }}
+        className="relative isolate mx-auto w-[1100px] rounded-[12px] bg-[#5d3b1f] bg-[image:var(--grain),linear-gradient(135deg,#7d5230,#5a3920_55%,#68431f)] p-4 shadow-[0_30px_32px_-14px_#341c0275,0_8px_12px_#341c0240]"
+      >
         <div
           aria-hidden="true"
           className="absolute -bottom-8 left-[53%] -z-10 h-14 w-4 bg-linear-to-r from-[#a8823f] via-[#d7b46a] to-[#a8823f] [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]"
@@ -278,7 +300,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
         />
 
         <div
-          className="relative grid cursor-grab touch-pan-y select-none grid-cols-2 [perspective:2600px] active:cursor-grabbing [&_img]:pointer-events-none"
+          className="relative grid h-[640px] cursor-grab touch-pan-y select-none grid-cols-[534px_534px] grid-rows-[640px] [perspective:2600px] active:cursor-grabbing [&_img]:pointer-events-none"
           tabIndex={0}
           role="group"
           aria-label="Guestbook pages. Drag a page to turn it, or use the left and right arrow keys."
@@ -289,7 +311,7 @@ export function DesktopBook({ entries, jumpKey }: Props) {
           onPointerCancel={onPointerCancel}
         >
           <div
-            className="paper relative z-0 col-start-1 row-start-1 flex min-h-[500px] flex-col items-center justify-center overflow-hidden rounded-l-[7px] px-9 py-10 text-center shadow-[inset_-17px_0_22px_-19px_#694a32]"
+            className="paper relative z-0 col-start-1 row-start-1 flex min-h-0 flex-col items-center justify-center overflow-hidden rounded-l-[7px] px-9 py-10 text-center shadow-[inset_-17px_0_22px_-19px_#694a32]"
             aria-hidden={spread !== 0}
             inert={spread !== 0}
           >
