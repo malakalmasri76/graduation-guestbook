@@ -12,7 +12,7 @@ export function Memories() {
       <div className="text-center">
         <h2 className="mt-1 font-display text-5xl font-semibold text-brown sm:text-6xl">Graduation Memories</h2>
       </div>
-      <div className="mx-auto mt-10 grid max-w-225 gap-9 sm:grid-cols-3 sm:gap-6">
+      <div className="mx-auto mt-10 grid max-w-225 gap-9 sm:grid-cols-2 sm:gap-6">
         {photos.map(photo => (
           <figure key={photo.src} className={`relative mx-auto w-full max-w-71.25 bg-[#fff9ec] p-3 pb-4 shadow-[2px_7px_15px_#48332133] ${photo.rotation} transition-transform motion-safe:hover:rotate-0`}>
             <span aria-hidden="true" className="absolute -top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-7 bg-[#d8b480]/62"/>
