@@ -13,7 +13,7 @@ import { Flourish } from "./ui/Flourish";
 import { Icon } from "./ui/Icon";
 import { WritePen } from "./ui/WritePen";
 
-const PER_PAGE = 2;
+const PER_PAGE = 3;
 const TURN_MS = 900;
 // عرض الكتاب كامل: صفحتين × 534 + حواف 16 من كل جهة
 // إذا غيرته، غيّر كمان w-[1100px] و grid-cols تحت
