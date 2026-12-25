@@ -154,7 +154,7 @@ export function MobileBook({ entries, jumpKey }: Props) {
   }
 
   const pageBase =
-    "paper relative col-start-1 row-start-1 flex min-h-[470px] origin-left flex-col overflow-hidden rounded-r-[6px] px-5 py-6 shadow-[inset_14px_0_16px_-12px_#694a32,inset_-3px_0_3px_-2px_#d9c7a3] [backface-visibility:hidden] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.645,.045,.355,1)] will-change-transform";
+    "paper relative col-start-1 row-start-1 flex h-[clamp(470px,72svh,640px)] origin-left flex-col overflow-hidden rounded-r-[6px] px-5 py-6 shadow-[inset_14px_0_16px_-12px_#694a32,inset_-3px_0_3px_-2px_#d9c7a3] [backface-visibility:hidden] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.645,.045,.355,1)] will-change-transform";
   const remaining = Math.max(0, leafCount - 1 - leaf);
   const edge = 2 + Math.min(remaining, 6);
   return (
@@ -238,7 +238,7 @@ export function MobileBook({ entries, jumpKey }: Props) {
                     <Icon name="heart" size={18} />
                   </span>
                 </div>
-                <div className="space-y-3.5">
+                <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain pr-1"> 
                   {group.map((entry, index) => (
                     <Note key={entry.id} entry={entry} index={index} />
                   ))}
